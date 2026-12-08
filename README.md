@@ -36,6 +36,20 @@ Explore the [interactive London reconstruction](https://duetfinder.github.io/Map
 
 Shared multi-view features predict surface height, per-view projection and relative registration. These predictions and the map grid place all observations in one 3D coordinate frame.
 
+## Results
+
+**Four-view building reconstruction.** Mean 3D point error on reference-view building pixels after one shared Sim(3) alignment. Values are in metres, with equal weight per city (Table 2).
+
+| Method | Seattle ↓ | US3D ↓ |
+| :--- | ---: | ---: |
+| MASt3R (aerial weights, RGB only) | 9.353 | 8.632 |
+| MapLift (Sat3D training only) | 3.714 | 2.643 |
+| MapLift (Sat3D + US3D training) | 3.768 | 1.856 |
+
+Seattle is held out from Sat3D training. The Sat3D-only model also tests transfer to US3D without US3D training.
+
+Adding observations also improves metric reconstruction. With SE(3) alignment, increasing the input from one to four maps reduces error from **5.288 to 3.764 m (28.8%)** on the same 90 Seattle sites and from **2.796 to 1.862 m (33.4%)** on the same 262 US3D sites (Table S4).
+
 ## Sat3D dataset access
 
 Sat3D and its processing pipeline are being prepared for release. The [dataset access page](https://duetfinder.github.io/MapLift-page/sat3d/) will link to a registration form for receiving access instructions.

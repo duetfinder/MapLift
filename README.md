@@ -40,21 +40,60 @@ Shared multi-view features predict surface height, per-view projection and relat
 
 ## Results
 
-**Four-view building reconstruction.** Mean 3D point error on reference-view building pixels after one shared Sim(3) alignment. Values are in metres, with equal weight per city (Table 2).
+### Four-view building reconstruction
 
-| Method | Seattle ↓ | US3D ↓ |
-| :--- | ---: | ---: |
-| MASt3R (aerial weights, RGB only) | 9.353 | 8.632 |
-| MapLift (Sat3D training only) | 3.714 | 2.643 |
-| MapLift (Sat3D + US3D training) | 3.768 | 1.856 |
+Mean reference-building point, vertical and horizontal errors in metres after one shared Sim(3) fit (Table 2). Each city has equal weight. The seven public checkpoints take RGB alone. The MapLift variants use GSD; the Sat3D-only row measures transfer to US3D.
 
-Seattle is held out from Sat3D training. The Sat3D-only model also tests transfer to US3D without US3D training.
+| Method | Seattle 3D ↓ | Seattle Z ↓ | Seattle XY ↓ | US3D 3D ↓ | US3D Z ↓ | US3D XY ↓ |
+| --- | --- | --- | --- | --- | --- | --- |
+| VGGT | 39.537 | 9.710 | 35.726 | 20.398 | 7.277 | 16.889 |
+| VGGT-Ω | 19.825 | 10.246 | 14.008 | 22.519 | 17.743 | 10.734 |
+| π³ | 47.000 | 10.512 | 43.384 | 18.080 | 5.389 | 15.738 |
+| DA3 (GIANT-1.1) | 16.816 | 8.867 | 12.080 | 20.089 | 14.583 | 11.715 |
+| MapAnything | 22.020 | 9.806 | 16.923 | 12.387 | 4.948 | 10.066 |
+| DUSt3R (aerial) | 10.125 | 8.298 | 4.454 | 11.538 | 8.003 | 7.105 |
+| MASt3R (aerial) | 9.353 | 7.696 | 4.056 | 8.632 | 6.502 | 4.622 |
+| MapLift (XYZ) | 4.916 | 3.989 | 2.221 | 2.966 | 2.184 | 1.666 |
+| MapLift (Sat3D only) | 3.714 | 3.184 | 1.423 | 2.643 | 2.160 | 1.219 |
+| MapLift (Sat3D + US3D) | 3.768 | 3.234 | 1.444 | 1.856 | 1.557 | 0.835 |
 
-Adding observations also improves metric reconstruction. With SE(3) alignment, increasing the input from one to four maps reduces error from **5.288 to 3.764 m (28.8%)** on the same 90 Seattle sites and from **2.796 to 1.862 m (33.4%)** on the same 262 US3D sites (Table S4).
+### Effect of additional views
+
+Reference-building SE(3) error (m) for mixed-training MapLift on fixed locations and reference maps (Table S4). Two references per site are averaged, then sites within cities, then cities equally. The reduction compares 1→4 views for the ≥4 subset and 4→6 for the ≥6 subset.
+
+| Dataset | Sites | Views available | 1 view | 2 views | 4 views | 6 views | Reduction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Seattle | 90 | ≥4 | 5.288 | 4.080 | 3.764 | — | 28.8% |
+| US3D | 262 | ≥4 | 2.796 | 2.119 | 1.862 | — | 33.4% |
+| Seattle | 86 | ≥6 | 4.989 | 3.907 | 3.613 | 3.524 | 2.4% |
+| US3D | 235 | ≥6 | 2.783 | 2.090 | 1.827 | 1.764 | 3.5% |
+
+### Joint prediction and surface fusion
+
+The same four inputs, weights and fusion procedure are used for both routes (Table 3). All-view and reference-fit errors are building point distances after their respective SE(3) fits. F1 scores fused surfaces at 1 m.
+
+| Dataset | Prediction | All views (m) ↓ | Reference fit (m) ↓ | F1 at 1 m ↑ |
+| --- | --- | --- | --- | --- |
+| Seattle | Independent | 5.698 | 5.286 | 0.457 |
+| Seattle | Joint | 3.798 | 3.654 | 0.519 |
+| US3D | Independent | 3.379 | 3.251 | 0.530 |
+| US3D | Joint | 2.130 | 2.087 | 0.575 |
+
+### Three-view satellite stereo
+
+Jacksonville and Omaha, 90 sites. SE(3) error is scored on building pixels predicted by all five methods (89 sites with common support); coverage is measured on all target building pixels. Sensor methods and MapLift use different representations of the same acquisitions. GeoRay used US3D training data; exact test-tile overlap is unknown. SatMVS uses WHU-TLC weights.
+
+| Method | Input | Common-point error (m) ↓ | Building coverage ↑ |
+| --- | --- | --- | --- |
+| S2P | Sensor RGB + RPC | 1.195 | 56.01% |
+| SatMVS | Sensor RGB + RPC | 14.886 | 100% |
+| GeoRay | Sensor RGB + RPC | 2.969 | 100% |
+| MapLift, Sat3D only | Map RGB + GSD | 1.669 | 100% |
+| MapLift, Sat3D + US3D | Map RGB + GSD | 1.226 | 100% |
 
 ## Sat3D dataset access
 
-Sat3D and its processing pipeline are being prepared for release. The [dataset access page](https://duetfinder.github.io/MapLift-page/sat3d/) will link to a registration form for receiving access instructions.
+Sat3D and its processing pipeline are being prepared for release. [Register for Sat3D access](https://docs.google.com/forms/d/e/1FAIpQLSfPcRPJLOTRwvv8q7tEqH2W5ioi2CE2sqthEx_N7w5ysK7Frw/viewform) to receive release instructions by email.
 
 ## Citation
 

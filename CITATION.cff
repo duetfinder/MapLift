@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the MapLift paper when using this implementation."
+title: "MapLift: Multi-View Pointmap Prediction from Orthorectified Satellite Imagery"
+authors:
+  - family-names: Wang
+    given-names: Jingfeng
+    affiliation: Northwestern Polytechnical University
+  - family-names: Liu
+    given-names: Ganchao
+    affiliation: Northwestern Polytechnical University
+    email: liuganchao@nwpu.edu.cn
+  - family-names: Yang
+    given-names: Yichen
+    affiliation: Northwestern Polytechnical University
+  - family-names: Bi
+    given-names: Cheng
+    affiliation: Northwestern Polytechnical University
+  - family-names: Zhao
+    given-names: Yang
+    affiliation: Northwestern Polytechnical University

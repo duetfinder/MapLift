@@ -8,7 +8,6 @@
 <p align="center">
   <a href="#citation" title="Preprint citation · arXiv link pending"><img src="figures/badges/arxiv.svg" alt="arXiv"></a>
   <a href="https://duetfinder.github.io/MapLift-page/"><img src="figures/badges/project.svg" alt="Project Page"></a>
-  <a href="#release"><img src="figures/badges/model.svg" alt="Model coming soon"></a>
   <a href="#demo" title="Preview the London reconstruction"><img src="figures/badges/demo.svg" alt="Demo preview"></a>
 </p>
 
@@ -18,9 +17,12 @@ MapLift reconstructs buildings from overlapping, terrain-orthorectified satellit
 
 The London tile above shows three of its six observations and the joint prediction, colored by the input imagery. Explore individual views, geometry labels and predictions on the [project page](https://duetfinder.github.io/MapLift-page/).
 
-## Release
+## TODO
 
-The MapLift inference code and pretrained weights are coming soon.
+We are preparing the inference code and Sat3D data for release. Updates will be posted here soon.
+
+- [ ] Release the MapLift inference code and pretrained weights.
+- [ ] Release the Sat3D dataset and its data-processing pipeline.
 
 ## Demo
 

@@ -26,7 +26,7 @@ We are preparing the inference code and Sat3D data for release. Updates will be 
 
 ## Demo
 
-Try an Atlanta example or upload 1–6 terrain-orthorectified maps of the same location in the [Hugging Face demo](https://huggingface.co/spaces/EthanVVS/MapLift-Demo). Enter the ground sampling distance in metres per pixel to reconstruct the scene and download its pointmaps.
+Explore the sample scenes or upload 1–6 terrain-orthorectified maps of the same location in the [Hugging Face demo](https://huggingface.co/spaces/EthanVVS/MapLift-Demo). Enter the ground sampling distance in metres per pixel to reconstruct the scene and download its pointmaps.
 
 Explore the [interactive London reconstruction](https://duetfinder.github.io/MapLift-page/london/) to see predictions from 468 observations across 81 tiles covering 4.43 km².
 
@@ -94,6 +94,10 @@ Jacksonville and Omaha, 90 sites. SE(3) error is scored on building pixels predi
 ## Sat3D dataset access
 
 Sat3D and its processing pipeline are being prepared for release. [Register for Sat3D access](https://docs.google.com/forms/d/e/1FAIpQLSfPcRPJLOTRwvv8q7tEqH2W5ioi2CE2sqthEx_N7w5ysK7Frw/viewform) to receive release instructions by email.
+
+## License
+
+MapLift inference code and pretrained weights use the same [FAIR Noncommercial Research License](LICENSE) as [VGGT-Ω](https://github.com/facebookresearch/vggt-omega). The license permits noncommercial research use. Third-party imagery is subject to its source terms; see the [demo image credits](https://huggingface.co/spaces/EthanVVS/MapLift-Demo/blob/main/examples/README.md).
 
 ## Citation
 

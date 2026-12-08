@@ -8,7 +8,7 @@
 <p align="center">
   <a href="#citation" title="Preprint citation · arXiv link pending"><img src="figures/badges/arxiv.svg" alt="arXiv"></a>
   <a href="https://duetfinder.github.io/MapLift-page/"><img src="figures/badges/project.svg" alt="Project Page"></a>
-  <a href="#demo" title="Preview the London reconstruction"><img src="figures/badges/demo.svg" alt="Demo preview"></a>
+  <a href="https://huggingface.co/spaces/EthanVVS/MapLift-Demo" title="Run MapLift on Hugging Face"><img src="figures/badges/demo.svg" alt="Hugging Face Demo"></a>
 </p>
 
 MapLift reconstructs buildings from overlapping, terrain-orthorectified satellite maps acquired on different dates. Rooftops appear displaced in different directions across these maps. Given RGB and ground sampling distance (GSD), MapLift uses those displacements to predict a dense 3D point for each pixel in a shared metric frame.
@@ -26,7 +26,9 @@ We are preparing the inference code and Sat3D data for release. Updates will be 
 
 ## Demo
 
-Explore the [interactive London reconstruction](https://duetfinder.github.io/MapLift-page/london/). This preview shows predictions from 468 observations across 81 tiles covering 4.43 km². Online inference on your own maps is planned.
+Try an Atlanta example or upload 1–6 terrain-orthorectified maps of the same location in the [Hugging Face demo](https://huggingface.co/spaces/EthanVVS/MapLift-Demo). Enter the ground sampling distance in metres per pixel to reconstruct the scene and download its pointmaps.
+
+Explore the [interactive London reconstruction](https://duetfinder.github.io/MapLift-page/london/) to see predictions from 468 observations across 81 tiles covering 4.43 km².
 
 ![Oblique view of the London point cloud assembled from all 81 tiles](figures/london-city.webp)
 

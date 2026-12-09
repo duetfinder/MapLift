@@ -63,14 +63,9 @@ Table 2 reports reference-building 3D, vertical (Z) and horizontal (XY) errors i
 
 ### Effect of additional views
 
-Reference-building SE(3) error (m) for mixed-training MapLift on fixed locations and reference maps (Table S4). Two references per site are averaged, then sites within cities, then cities equally. The reduction compares 1→4 views for the ≥4 subset and 4→6 for the ≥6 subset.
+![Building point error for 1, 2 and 4 maps: Seattle 5.288, 4.080 and 3.764 m; US3D 2.796, 2.119 and 1.862 m.](figures/view-count.png)
 
-| Dataset | Sites | Views available | 1 view | 2 views | 4 views | 6 views | Reduction |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Seattle | 90 | ≥4 | 5.288 | 4.080 | 3.764 | — | 28.8% |
-| US3D | 262 | ≥4 | 2.796 | 2.119 | 1.862 | — | 33.4% |
-| Seattle | 86 | ≥6 | 4.989 | 3.907 | 3.613 | 3.524 | 2.4% |
-| US3D | 235 | ≥6 | 2.783 | 2.090 | 1.827 | 1.764 | 3.5% |
+With locations and reference maps fixed, increasing the input from one map to four reduces building error by 28.8% in Seattle (90 sites) and 33.4% on US3D (262 sites).
 
 ### Joint prediction and surface fusion
 

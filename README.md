@@ -40,9 +40,11 @@ Shared multi-view features predict surface height, per-view projection and relat
 
 ## Results
 
+In the two method comparisons, **bold** marks the best value and <ins>underlining</ins> the second distinct value in each column. Ties share a rank.
+
 ### Four-view building reconstruction
 
-Mean reference-building point, vertical and horizontal errors in metres after one shared Sim(3) fit (Table 2). Each city has equal weight. The seven public checkpoints take RGB alone. The MapLift variants use GSD; the Sat3D-only row measures transfer to US3D.
+How accurately do four overlapping maps recover building geometry? Training on Sat3D alone gives MapLift a 3D error of 3.714 m in Seattle and 2.643 m on US3D, below all seven public checkpoints. Adding US3D training lowers the US3D error to 1.856 m.
 
 | Method | Seattle 3D ↓ | Seattle Z ↓ | Seattle XY ↓ | US3D 3D ↓ | US3D Z ↓ | US3D XY ↓ |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -51,11 +53,13 @@ Mean reference-building point, vertical and horizontal errors in metres after on
 | π³ | 47.000 | 10.512 | 43.384 | 18.080 | 5.389 | 15.738 |
 | DA3 (GIANT-1.1) | 16.816 | 8.867 | 12.080 | 20.089 | 14.583 | 11.715 |
 | MapAnything | 22.020 | 9.806 | 16.923 | 12.387 | 4.948 | 10.066 |
-| DUSt3R (aerial) | 10.125 | 8.298 | 4.454 | 11.538 | 8.003 | 7.105 |
-| MASt3R (aerial) | 9.353 | 7.696 | 4.056 | 8.632 | 6.502 | 4.622 |
+| DUSt3R (AerialMegaDepth) | 10.125 | 8.298 | 4.454 | 11.538 | 8.003 | 7.105 |
+| MASt3R (AerialMegaDepth) | 9.353 | 7.696 | 4.056 | 8.632 | 6.502 | 4.622 |
 | MapLift (XYZ) | 4.916 | 3.989 | 2.221 | 2.966 | 2.184 | 1.666 |
-| MapLift (Sat3D only) | 3.714 | 3.184 | 1.423 | 2.643 | 2.160 | 1.219 |
-| MapLift (Sat3D + US3D) | 3.768 | 3.234 | 1.444 | 1.856 | 1.557 | 0.835 |
+| MapLift (Sat3D only) | **3.714** | **3.184** | **1.423** | <ins>2.643</ins> | <ins>2.160</ins> | <ins>1.219</ins> |
+| MapLift (Sat3D + US3D) | <ins>3.768</ins> | <ins>3.234</ins> | <ins>1.444</ins> | **1.856** | **1.557** | **0.835** |
+
+Table 2 reports reference-building 3D, vertical (Z) and horizontal (XY) errors in metres after a shared Sim(3) alignment. Cities are weighted equally. The seven public checkpoints use RGB. MapLift also uses GSD.
 
 ### Effect of additional views
 
@@ -81,15 +85,17 @@ The same four inputs, weights and fusion procedure are used for both routes (Tab
 
 ### Three-view satellite stereo
 
-Jacksonville and Omaha, 90 sites. SE(3) error is scored on building pixels predicted by all five methods (89 sites with common support); coverage is measured on all target building pixels. Sensor methods and MapLift use different representations of the same acquisitions. GeoRay used US3D training data; exact test-tile overlap is unknown. SatMVS uses WHU-TLC weights.
+How do map-based predictions compare with satellite stereo on the same three acquisitions? S2P has the lowest error on shared building pixels (1.195 m) and covers 56.01% of the target. MapLift (Sat3D + US3D) reaches 1.226 m with 100% coverage using orthorectified RGB maps and GSD, without RPCs.
 
 | Method | Input | Common-point error (m) ↓ | Building coverage ↑ |
 | --- | --- | --- | --- |
-| S2P | Sensor RGB + RPC | 1.195 | 56.01% |
-| SatMVS | Sensor RGB + RPC | 14.886 | 100% |
-| GeoRay | Sensor RGB + RPC | 2.969 | 100% |
-| MapLift, Sat3D only | Map RGB + GSD | 1.669 | 100% |
-| MapLift, Sat3D + US3D | Map RGB + GSD | 1.226 | 100% |
+| S2P | Sensor RGB + RPC | **1.195** | <ins>56.01%</ins> |
+| SatMVS | Sensor RGB + RPC | 14.886 | **100%** |
+| GeoRay | Sensor RGB + RPC | 2.969 | **100%** |
+| MapLift (Sat3D only) | Map RGB + GSD | 1.669 | **100%** |
+| MapLift (Sat3D + US3D) | Map RGB + GSD | <ins>1.226</ins> | **100%** |
+
+Table S13 covers 90 sites in Jacksonville and Omaha. SE(3) error uses building pixels recovered by all five methods at the 89 sites with common support. Coverage uses all target building pixels at all 90 sites. GeoRay was trained on US3D (test-tile overlap unknown). SatMVS uses WHU-TLC weights.
 
 ## Sat3D dataset access
 

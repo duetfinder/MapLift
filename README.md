@@ -13,16 +13,24 @@
 
 MapLift reconstructs buildings from overlapping, terrain-orthorectified satellite maps acquired on different dates. Rooftops appear displaced in different directions across these maps. Given RGB and ground sampling distance (GSD), MapLift uses those displacements to predict a dense 3D point for each pixel in a shared metric frame.
 
+## News
+
+- [2026/12/10] Our MapLift paper is available on [arXiv](https://arxiv.org/abs/2612.14409).
+- [2026/12/10] The [interactive project page](https://duetfinder.github.io/MapLift-page/) and [online demo](https://huggingface.co/spaces/EthanVVS/MapLift-Demo) are live.
+
+## Release Status
+
+- [x] [Paper](https://arxiv.org/abs/2612.14409)
+- [x] [Project page and interactive visualizations](https://duetfinder.github.io/MapLift-page/)
+- [x] [Online reconstruction demo](https://huggingface.co/spaces/EthanVVS/MapLift-Demo)
+- [x] [Sample predictions](https://huggingface.co/spaces/EthanVVS/MapLift-Demo/tree/main/examples)
+- [ ] Inference code
+- [ ] Pretrained checkpoints
+- [ ] Sat3D benchmark and processing tools
+
 ![Three historical maps of central London alongside the reconstruction from all six views of the tile](figures/london-tile.webp)
 
 The London tile above shows three of its six observations and the joint prediction, colored by the input imagery. Explore individual views, geometry labels and predictions on the [project page](https://duetfinder.github.io/MapLift-page/).
-
-## TODO
-
-We are preparing the inference code and Sat3D data for release. Updates will be posted here soon.
-
-- [ ] Release the MapLift inference code and pretrained weights.
-- [ ] Release the Sat3D dataset and its data-processing pipeline.
 
 ## Demo
 

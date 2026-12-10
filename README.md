@@ -6,7 +6,7 @@
 </blockquote>
 
 <p align="center">
-  <a href="#citation" title="Preprint citation · arXiv link pending"><img src="figures/badges/arxiv.svg" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2612.14409" title="arXiv:2612.14409"><img src="figures/badges/arxiv.svg" alt="arXiv"></a>
   <a href="https://duetfinder.github.io/MapLift-page/"><img src="figures/badges/project.svg" alt="Project Page"></a>
   <a href="https://huggingface.co/spaces/EthanVVS/MapLift-Demo" title="Run MapLift on Hugging Face"><img src="figures/badges/demo.svg" alt="Hugging Face Demo"></a>
 </p>
@@ -107,6 +107,9 @@ MapLift inference code and pretrained weights use the same [FAIR Noncommercial R
   title  = {{MapLift}: Multi-View Pointmap Prediction from Orthorectified Satellite Imagery},
   author = {Wang, Jingfeng and Liu, Ganchao and Yang, Yichen and Bi, Cheng and Zhao, Yang},
   year   = {2026},
-  note   = {arXiv preprint}
+  eprint = {2612.14409},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2612.14409}
 }
 ```

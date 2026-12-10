@@ -18,3 +18,21 @@ authors:
   - family-names: Zhao
     given-names: Yang
     affiliation: Northwestern Polytechnical University
+preferred-citation:
+  type: article
+  title: "MapLift: Multi-View Pointmap Prediction from Orthorectified Satellite Imagery"
+  authors:
+    - family-names: Wang
+      given-names: Jingfeng
+    - family-names: Liu
+      given-names: Ganchao
+    - family-names: Yang
+      given-names: Yichen
+    - family-names: Bi
+      given-names: Cheng
+    - family-names: Zhao
+      given-names: Yang
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2612.14409
+  url: https://arxiv.org/abs/2612.14409

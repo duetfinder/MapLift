@@ -26,7 +26,7 @@ MapLift reconstructs buildings from overlapping, terrain-orthorectified satellit
 - [x] [Sample predictions](https://huggingface.co/spaces/EthanVVS/MapLift-Demo/tree/main/examples)
 - [ ] Inference code
 - [ ] Pretrained checkpoints
-- [ ] Sat3D benchmark and processing tools
+- [ ] Benchmark used in this paper and its processing tools
 
 ![Three historical maps of central London alongside the reconstruction from all six views of the tile](figures/london-tile.webp)
 
